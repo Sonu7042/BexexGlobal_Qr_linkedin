@@ -5,8 +5,9 @@ const app = express();
 const PORT = 3000;
 
 // 🔗 Your LinkedIn profile link
-const linkedInURL =
-  "https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=pushpender-sharma-475a1517b";
+// const linkedInURL =
+//   "https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=pushpender-sharma-475a1517b";
+const linkedInURL = "https://www.swastixa.com";
 
 app.get("/", async (req, res) => {
   try {
@@ -16,7 +17,7 @@ app.get("/", async (req, res) => {
     const html = `
       <html>
         <head>
-          <title>LinkedIn QR Code</title>
+          <title>QR Code</title>
           <style>
             body {
               font-family: Arial, sans-serif;
@@ -69,12 +70,12 @@ app.get("/", async (req, res) => {
             <button>Download QR Code</button>
           </a>
           <br/><br/>
-          <a class="libutton" href="${linkedInURL}" target="_blank">
-            Follow on LinkedIn
-          </a>
-        </body>
-      </html>
-    `;
+          </body>
+          </html>
+          `;
+          // <a class="libutton" href="${linkedInURL}" target="_blank">
+          //   Follow on LinkedIn
+          // </a>
 
     res.send(html);
   } catch (err) {
